@@ -15,8 +15,7 @@ end
 local function pb()
     return {
         "prettierd",
-        stop_after_first = true,
-        lsp_format = "first",
+        lsp_format = "prefer",
         filter = FILTER_BIOME,
     }
 end
@@ -86,7 +85,7 @@ M.domains = {
     },
     {
         name = "webdev",
-        lsp = { "biome", "cssls", "denols", "html", "tsgo" },
+        lsp = { "biome", "cssls", "denols", "html", "tsc" },
         treesitter = {
             "astro",
             "css",
