@@ -3,7 +3,18 @@
   guardRole,
   ...
 }:
-
+let
+  factorio = pkgs.unstable.factorio-space-age.overrideAttrs (_: {
+    version = "2.1.21";
+    src = pkgs.requireFile {
+      name = "factorio_expansion_x64-2.1.21.tar.xz";
+      sha256 = "sha256-ksZTC992FokuP21N9nkTQIY7YhAAhNsImcuzJUiS0y8=";
+      message = ''
+        Run /mnt/storage/downloads/factorio linux/factorio-ysi-to-store.sh, then rebuild.
+      '';
+    };
+  });
+in
 guardRole "gaming" {
   environment.systemPackages = with pkgs.unstable; [
     wineWow64Packages.unstableFull
@@ -19,11 +30,15 @@ guardRole "gaming" {
     })
 
     shattered-pixel-dungeon
+    (pkgs.callPackage ../pkgs/magic-ling-pixel-dungeon/package.nix { })
     crawlTiles
     mindustry-wayland
     cataclysm-dda
     brogue-ce
+    factorio
   ];
+
+  system.extraDependencies = [ factorio.src ];
 
   fonts.packages = with pkgs.unstable; [
     wineWow64Packages.fonts
