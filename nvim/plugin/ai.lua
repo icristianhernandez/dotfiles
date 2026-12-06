@@ -19,7 +19,7 @@ require("copilot").setup({
 
 vim.o.autoread = true
 
-local opencode_cmd = "opencode --port"
+local opencode_cmd = "opencode"
 local opencode_term = { win = { position = "float", enter = true } }
 
 vim.g.opencode_opts = {
@@ -37,11 +37,11 @@ vim.keymap.set({ "n", "x" }, "<leader>ap", function()
     require("opencode").select()
 end, { desc = "Execute opencode action…" })
 vim.keymap.set({ "n", "x" }, "<leader>ad", function()
-    require("opencode").prompt("@diagnostics")
-end, { desc = "Add diagnostics to opencode" })
+    require("opencode").ask("@diagnostics: ")
+end, { desc = "Ask opencode about diagnostics" })
 vim.keymap.set({ "n", "x" }, "<leader>ao", function()
-    require("opencode").prompt("@this")
-end, { desc = "Add to opencode" })
+    require("opencode").ask("@this: ")
+end, { desc = "Ask opencode about this" })
 vim.keymap.set({ "n", "t" }, "<c-a>", function()
     require("snacks.terminal").toggle(opencode_cmd, opencode_term)
 end, { desc = "Toggle opencode" })
