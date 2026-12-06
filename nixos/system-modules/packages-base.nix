@@ -14,5 +14,7 @@ guardRole "base" {
     gnutar
     unzip
     unrar
+    file
+    xxd
   ];
 }
