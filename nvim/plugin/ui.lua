@@ -40,9 +40,9 @@ if not vim.g.neovide then
         -- never_draw_over_target = false
 
         -- without smear
-        stiffness = 0.5,
-        trailing_stiffness = 0.5,
-        matrix_pixel_threshold = 0.5,
+        -- stiffness = 0.5,
+        -- trailing_stiffness = 0.5,
+        -- matrix_pixel_threshold = 0.5,
     })
 end
 

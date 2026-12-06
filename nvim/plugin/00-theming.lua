@@ -25,15 +25,14 @@ vim.g.everforest_enable_italic = true
 require("catppuccin").setup({
     term_colors = true,
     -- transparent_background = true,
-    -- float = {
-    --     -- transparent = true,
-    --     solid = true,
-    -- },
+    float = {
+        transparent = false,
+        solid = true,
+    },
     background = {
         light = "latte",
         dark = "macchiato",
     },
-    default_integration = true,
     auto_integrations = true,
     -- integrations = {},
 })

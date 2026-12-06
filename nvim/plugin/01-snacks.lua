@@ -8,6 +8,10 @@ if vim.g.neovide then
 end
 
 require("snacks").setup({
+    input = {
+        enabled = true,
+    },
+
     scroll = {
         enabled = true,
     },
