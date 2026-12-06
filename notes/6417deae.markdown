@@ -1,0 +1,7 @@
+Ideally I'm going to access the board in a way of:
+
+board(x)(y).symbol
+
+If that's true, it's an 'array of array of objects'
+
+

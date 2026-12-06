@@ -1,0 +1,64 @@
+// game.js
+const TICK_RATE = 100; // Move every 100ms
+
+let snake = [
+    { x: 10, y: 10 },
+    { x: 10, y: 11 },
+]; // Head is index 0
+let currentDirection = { x: 0, y: -1 }; // Moving UP
+let nextDirection = { x: 0, y: -1 }; // Buffer to store input
+
+// 1. Process Input (Decoupled)
+function handlePlayerInput(newDir) {
+    // Prevent 180-degree self-collisions (e.g., pressing DOWN while moving UP)
+    if (newDir.x === -currentDirection.x && newDir.y === -currentDirection.y)
+        return;
+    nextDirection = newDir;
+}
+
+// 2. The Game Loop
+function gameTick() {
+    const startTime = Date.now();
+
+    // Lock in the buffered direction choice for this tick
+    currentDirection = nextDirection;
+
+    // Move Snake Head
+    const head = {
+        x: snake[0].x + currentDirection.x,
+        y: snake[0].y + currentDirection.y,
+    };
+
+    // Collision checks (Wall or Self)
+    if (checkCollision(head)) {
+        endGame();
+        return;
+    }
+
+    snake.unshift(head); // Add new head
+
+    if (isEatingFood(head)) {
+        spawnFood();
+    } else {
+        snake.pop(); // Remove tail if no food eaten (maintains length)
+    }
+
+    // Broadcast state to clients via WebSockets / Socket.io
+    broadcastState({ snake, food });
+
+    // 3. Schedule the next tick factoring in execution time (Delta compensation)
+    const executionTime = Date.now() - startTime;
+    setTimeout(gameTick, Math.max(0, TICK_RATE - executionTime));
+}
+
+// Start the loop
+gameTick();
+
+
+
+
+
+
+
+222222222222222222222$$$$$$$$$$$$$$$$$$$$$$$$
+
