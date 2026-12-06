@@ -24,6 +24,7 @@ guardRole "plasma" {
     kdePackages.ffmpegthumbs
     kdePackages.ark
     p7zip
+    vesktop
   ];
 
   environment.plasma6.excludePackages = with pkgs.kdePackages; [

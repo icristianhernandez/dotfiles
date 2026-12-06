@@ -20,10 +20,12 @@ guardRole "desktop" {
     [
       chrome
       librewolf
-      discord
-      vesktop
+      unstable.discord
+
       telegram-desktop
-      pinta
+      krita
+
+      qbittorrent
 
       ## libreoffice and spellchecker with hunspell
       # libreoffice
