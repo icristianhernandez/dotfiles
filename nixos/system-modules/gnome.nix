@@ -29,8 +29,6 @@ guardRole "gnome" {
     sessionVariables.GST_PLUGIN_PATH = "${pkgs.gst_all_1.gst-plugins-bad}/lib/gstreamer-1.0";
 
     systemPackages = with pkgs; [
-      nautilus-python
-
       # select a file and press [Space] to preview without opening
       sushi
 
