@@ -1,5 +1,6 @@
 vim.pack.add({
     "https://github.com/MagicDuck/grug-far.nvim",
+    "https://github.com/CoreyKaylor/diffbandit.nvim",
 })
 
 require("grug-far").setup({
@@ -56,3 +57,5 @@ end, { desc = "Grug Far (current file)" })
 vim.keymap.set({ "n", "x" }, "<leader>sF", function()
     require("grug-far").open({ prefills = { flags = "-F" } })
 end, { desc = "Grug Far (pwd)" })
+
+require("diffbandit").setup()

@@ -10,7 +10,7 @@ vim.pack.add({
     "https://github.com/kevinhwang91/nvim-ufo",
 
     --
-    "https://github.com/saghen/blink.download",
+    "https://github.com/saghen/blink.lib",
     {
         src = "https://github.com/saghen/blink.pairs",
         version = vim.version.range("*"),
@@ -55,13 +55,7 @@ require("ufo").setup({
     end,
 })
 
-local ok, extui = pcall(require, "vim._extui")
-local highlights_enabled = true
-if ok and type(extui.enable) == "function" then
-    extui.enable({})
-else
-    highlights_enabled = false
-end
+require("blink.pairs").download():pwait(60000)
 
 require("blink.pairs").setup({
     mappings = {
@@ -70,7 +64,7 @@ require("blink.pairs").setup({
         disabled_filetypes = {},
     },
     highlights = {
-        enabled = highlights_enabled,
+        enabled = true,
         cmdline = false,
         matchparen = {
             enabled = true,
