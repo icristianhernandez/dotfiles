@@ -16,11 +16,9 @@ let
       find . -name soundpack.txt -exec sed -i 's/\r$//' {} +
     '';
   };
-  undeadpeople = cddaLib.pkgs.tileset.UndeadPeople;
 in
 guardRole "gaming" {
   home.file = {
-    ".cataclysm-dda/gfx/UndeadPeople".source = "${undeadpeople}/share/cataclysm-dda/gfx/UndeadPeople";
     ".cataclysm-dda/sound/CC-Sounds".source = "${cc-sounds}/share/cataclysm-dda/sound/CC-Sounds";
   };
 }
