@@ -5,6 +5,7 @@ let
     "wsl"
     "interactive"
     "dev"
+    "local-dev"
     "desktop"
     "thinkpadE14"
     "dms"

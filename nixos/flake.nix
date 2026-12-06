@@ -28,8 +28,12 @@
       inputs.home-manager.follows = "home-manager";
     };
 
-    freesmlauncher = {
-      url = "github:FreesmTeam/FreesmLauncher/c5e133fe06f5";
+    # freesmlauncher = {
+    #   url = "github:FreesmTeam/FreesmLauncher/c5e133fe06f5";
+    # };
+
+    on-demand-assistant = {
+      url = "path:./ci/on-demand-assistant-stub";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -48,6 +52,7 @@
           config = {
             allowUnfree = true;
           };
+
         };
       };
       eachSystem =
@@ -86,22 +91,17 @@
             # dms, gnome, plasma :
             "gnome"
             "gaming"
+            "local-dev"
           ];
         };
       };
-    in
-    {
-      nixosConfigurations = lib.genAttrs (builtins.attrNames hosts) (
-        hostName:
+
+      mkHost =
+        hostName: host:
         let
-          host = hosts.${hostName};
           inherit (host) roles;
           helpers = rolesSpec.mkHelpers roles;
-        in
-        assert rolesSpec.validateRoles roles;
-        lib.nixosSystem {
-          inherit (host) system;
-          specialArgs = {
+          baseSpecialArgs = {
             inherit const roles hostName;
             inherit (helpers)
               hasRole
@@ -112,7 +112,11 @@
             inherit inputs;
             input = inputs;
           };
-
+        in
+        assert rolesSpec.validateRoles roles;
+        lib.nixosSystem {
+          inherit (host) system;
+          specialArgs = baseSpecialArgs;
           modules = [
             rolesSpec.module
             { inherit roles; }
@@ -138,17 +142,7 @@
                 useUserPackages = true;
                 backupFileExtension = "backup";
                 overwriteBackup = true;
-                extraSpecialArgs = {
-                  inherit const roles hostName;
-                  inherit (helpers)
-                    hasRole
-                    mkIfRole
-                    guardRole
-                    guardRoles
-                    ;
-                  inherit inputs;
-                  input = inputs;
-                };
+                extraSpecialArgs = baseSpecialArgs;
                 users = {
                   "${const.user}" = {
                     imports =
@@ -165,10 +159,18 @@
             }
           ]
           ++ lib.optionals (helpers.hasRole "wsl") [ nixos-wsl.nixosModules.default ];
-        }
-      );
+        };
+    in
+    {
+      nixosConfigurations = lib.mapAttrs mkHost hosts;
 
       formatter = eachSystem ({ pkgs, ... }: pkgs.nixfmt);
+
+      packages = eachSystem (
+        { pkgs, ... }: {
+          magic-ling-pixel-dungeon = pkgs.callPackage ./pkgs/magic-ling-pixel-dungeon/package.nix { };
+        }
+      );
 
       apps = import ./apps { inherit nixpkgs systems; };
     };
