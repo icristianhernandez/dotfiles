@@ -1,6 +1,6 @@
 let
   cursorSize = 32;
-  cursorName = "Yaru";
+  cursorName = "phinger-cursors-light";
   fontName = "Inter";
   monospaceFontName = "JetBrainsMono Nerd Font";
   fontSize = 11;
@@ -16,7 +16,7 @@ in
   };
 
   packages = {
-    cursorTheme = "yaru-theme";
+    cursorTheme = "phinger-cursors";
   };
 
   gtk = {
@@ -27,7 +27,7 @@ in
       shellTheme = "Default";
       accentColor = "blue";
       iconTheme = "Yaru-dark";
-      cursorTheme = "Yaru";
+      cursorTheme = "phinger-cursors-light";
     };
 
     light = {
@@ -37,7 +37,7 @@ in
       shellTheme = "Default";
       accentColor = "blue";
       iconTheme = "Yaru";
-      cursorTheme = "Yaru";
+      cursorTheme = "phinger-cursors-dark";
     };
   };
 }
