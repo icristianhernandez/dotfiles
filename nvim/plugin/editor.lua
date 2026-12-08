@@ -182,8 +182,15 @@ require("mini.files").setup({
 
 require("recorder").setup({})
 
-vim.keymap.set("n", "<leader>gg", "<cmd>Neogit<cr>", { desc = "Open Neogit UI" })
+vim.keymap.set("n", "<leader>gg", "<cmd>Neogit kind=floating<cr>", { desc = "Open Neogit UI" })
 require("neogit").setup({
+    -- popup = {
+    --     kind = "floating",
+    -- },
+    floating = {
+        width = 0.85,
+        height = 0.85,
+    },
     mappings = {
         status = {
             ["<leader>gg"] = "Close",

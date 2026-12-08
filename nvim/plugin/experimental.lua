@@ -58,4 +58,6 @@ vim.keymap.set({ "n", "x" }, "<leader>sF", function()
     require("grug-far").open({ prefills = { flags = "-F" } })
 end, { desc = "Grug Far (pwd)" })
 
-require("diffbandit").setup()
+require("diffbandit").setup({
+    ui = { scroll_lock = false },
+})

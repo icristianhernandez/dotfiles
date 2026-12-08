@@ -2,7 +2,7 @@ vim.pack.add({
     "https://github.com/f-person/auto-dark-mode.nvim",
     { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
     "https://github.com/sainnhe/everforest",
-    "https://github.com/AvengeMedia/base46",
+    "https://github.com/duxlabs-dev/base46",
     "https://github.com/MiladGGG/neonwave.nvim",
 })
 
