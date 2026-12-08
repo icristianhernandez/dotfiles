@@ -22,21 +22,21 @@ in
   gtk = {
     dark = {
       colorScheme = "prefer-dark";
-      theme = "Yaru-dark";
-      # shellTheme = "Yaru-dark";
+      theme = "Yaru-prussiangreen-dark";
+      # shellTheme = "Yaru-prussiangreen-dark";
       shellTheme = "Default";
-      accentColor = "blue";
-      iconTheme = "Yaru-dark";
+      accentColor = "teal";
+      iconTheme = "Yaru-prussiangreen-dark";
       cursorTheme = "phinger-cursors-light";
     };
 
     light = {
       colorScheme = "default";
-      theme = "Yaru";
-      # shellTheme = "Yaru";
+      theme = "Yaru-prussiangreen";
+      # shellTheme = "Yaru-prussiangreen";
       shellTheme = "Default";
-      accentColor = "blue";
-      iconTheme = "Yaru";
+      accentColor = "teal";
+      iconTheme = "Yaru-prussiangreen";
       cursorTheme = "phinger-cursors-dark";
     };
   };
