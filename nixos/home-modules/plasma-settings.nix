@@ -7,7 +7,7 @@
 guardRole "plasma" {
   home = {
     packages = with pkgs; [
-      gcr
+      gcr_4
       kdePackages.kwalletmanager
     ];
 

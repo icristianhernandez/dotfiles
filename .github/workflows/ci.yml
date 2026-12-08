@@ -56,7 +56,13 @@ jobs:
         uses: DeterminateSystems/magic-nix-cache-action@v13
 
       - name: Run NixOS CI
-        run: nix run ./nixos#nixos-ci
+        env:
+          ON_DEMAND_ASSISTANT_STUB: "1"
+        run: |
+          nix run \
+            --override-input on-demand-assistant \
+            path:./nixos/ci/on-demand-assistant-stub \
+            ./nixos#nixos-ci
 
   nixos-hosts:
     name: "NixOS: discover hosts"
@@ -86,6 +92,8 @@ jobs:
         run: |
           hosts=$(nix eval \
             --extra-experimental-features "nix-command flakes" \
+            --override-input on-demand-assistant \
+            path:./nixos/ci/on-demand-assistant-stub \
             --json \
             ./nixos#nixosConfigurations \
             --apply 'builtins.attrNames' \

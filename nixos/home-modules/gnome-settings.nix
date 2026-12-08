@@ -12,7 +12,7 @@ let
 in
 guardRole "gnome" {
   home.packages = with pkgs; [
-    gcr
+    gcr_4
     gnomeExtensions.dash-to-panel
     # gnomeExtensions.luminus-desktop
     # (gnomeExtensions.vicinae.overrideAttrs (oldAttrs: {

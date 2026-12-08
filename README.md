@@ -41,16 +41,22 @@ nix run ./nixos#ci
 
 ## On-demand assistant (local-dev)
 
-The `desktopthinkpad` host includes the `local-dev` role. The canonical
-`on-demand-assistant` input points at a stub in
-`nixos/ci/on-demand-assistant-stub`, so CI can evaluate the configuration
-without the local checkout. Rebuild with the local source by overriding the
-input:
+The `desktopthinkpad` host includes the `local-dev` role. Its
+`on-demand-assistant` input points at the local checkout, so a plain rebuild
+uses the committed assistant revision:
 
 ```bash
-sudo nixos-rebuild switch --flake ./nixos#desktopthinkpad \
-  --override-input on-demand-assistant \
-  git+file:///mnt/storage/programming/on-demand-assistant
+sudo nixos-rebuild switch --flake ./nixos#desktopthinkpad
+```
+
+CI has no local checkout and overrides the input to the empty stub in
+`nixos/ci/on-demand-assistant-stub`.
+
+After changing the assistant, commit it and refresh the lock before rebuilding:
+
+```bash
+nix flake update on-demand-assistant --flake ./nixos
+sudo nixos-rebuild switch --flake ./nixos#desktopthinkpad
 ```
 
 After switching and logging in:

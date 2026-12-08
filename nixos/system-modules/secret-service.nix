@@ -10,7 +10,7 @@ guardRole "desktop" {
   programs = {
     dconf.enable = true;
     ssh.startAgent = false;
-    ssh.askPassword = lib.mkForce "${pkgs.gcr}/libexec/seahorse/ssh-askpass";
+    ssh.askPassword = lib.mkForce "${pkgs.gcr_4}/libexec/gcr4-ssh-askpass";
     seahorse.enable = true;
   };
 

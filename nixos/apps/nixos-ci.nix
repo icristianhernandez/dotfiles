@@ -52,7 +52,14 @@ let
 
         run_app nixos-fmt
         run_app nixos-lint
-        run_step "flake-check" "$NIX" --extra-experimental-features "nix-command flakes" flake check "$REPO_ROOT/nixos" --quiet
+        flake_args=()
+        if [ "''${ON_DEMAND_ASSISTANT_STUB:-0}" = "1" ]; then
+          flake_args+=(
+            --override-input on-demand-assistant
+            "path:$REPO_ROOT/nixos/ci/on-demand-assistant-stub"
+          )
+        fi
+        run_step "flake-check" "$NIX" --extra-experimental-features "nix-command flakes" flake check "$REPO_ROOT/nixos" "''${flake_args[@]}" --quiet
         echo "nixos-ci: passed - formatters and linters completed"
       '';
     };
