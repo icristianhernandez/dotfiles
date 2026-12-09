@@ -20,7 +20,7 @@ guardRole "desktop" {
     [
       chrome
       librewolf
-      unstable.discord
+      discord
 
       telegram-desktop
       krita
