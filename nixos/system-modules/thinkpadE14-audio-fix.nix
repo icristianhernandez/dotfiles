@@ -8,20 +8,25 @@ guardRole "thinkpadE14" {
   # powerManagement.cpuFreqGovernor = "performance";
 
   services.pipewire = {
-    ## Fixes pop/crack when apps like Chrome interact with the audio subsystem
-    # wireplumber.extraConfig = {
-    #   "10-disable-suspension" = {
-    #     "monitor.alsa.rules" = [
-    #       {
-    #         matches = [
-    #           { "node.name" = "~alsa_output.*"; }
-    #           { "node.name" = "~alsa_input.*"; }
-    #         ];
-    #         actions.update-props."session.suspend-timeout-seconds" = 0;
-    #       }
-    #     ];
-    #   };
-    # };
+    # Suspending the ALSA nodes leaves EasyEffects' passive output link paused
+    # after idle; sound stays silent until the EE graph is rebuilt.
+    wireplumber.extraConfig = {
+      "10-disable-suspension" = {
+        "monitor.alsa.rules" = [
+          {
+            matches = [
+              { "node.name" = "~alsa_output.*"; }
+              { "node.name" = "~alsa_input.*"; }
+            ];
+            actions = {
+              update-props = {
+                "session.suspend-timeout-seconds" = 0;
+              };
+            };
+          }
+        ];
+      };
+    };
 
     # Doubles DSP time budget (42.6ms vs 21.3ms) for convolution + multiband chain
     extraConfig.pipewire."92-low-latency" = {
