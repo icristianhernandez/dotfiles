@@ -6,6 +6,7 @@
 
 let
   theme = import ../lib/theme.nix;
+  elevenIcons = pkgs.callPackage ../pkgs/eleven-icon-theme/package.nix { };
 
   applyGtkTheme = profile: ''
     ${pkgs.dconf}/bin/dconf write /org/gnome/desktop/interface/color-scheme "'${profile.colorScheme}'"
@@ -25,6 +26,7 @@ guardRoles
     home = {
       packages = [
         pkgs.yaru-theme
+        elevenIcons
       ];
 
       pointerCursor = {

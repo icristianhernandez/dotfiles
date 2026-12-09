@@ -26,7 +26,7 @@ in
       # shellTheme = "Yaru-prussiangreen-dark";
       shellTheme = "Default";
       accentColor = "teal";
-      iconTheme = "Yaru-prussiangreen-dark";
+      iconTheme = "Eleven-Dark";
       cursorTheme = "phinger-cursors-light";
     };
 
@@ -36,7 +36,7 @@ in
       # shellTheme = "Yaru-prussiangreen";
       shellTheme = "Default";
       accentColor = "teal";
-      iconTheme = "Yaru-prussiangreen";
+      iconTheme = "Eleven-Light";
       cursorTheme = "phinger-cursors-dark";
     };
   };
