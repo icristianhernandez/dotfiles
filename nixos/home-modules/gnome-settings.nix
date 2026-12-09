@@ -11,23 +11,31 @@ let
   theme = import ../lib/theme.nix;
 in
 guardRole "gnome" {
-  home.packages = with pkgs; [
-    gcr_4
-    gnomeExtensions.dash-to-panel
-    # gnomeExtensions.luminus-desktop
-    # (gnomeExtensions.vicinae.overrideAttrs (oldAttrs: {
-    #   postInstall = (oldAttrs.postInstall or "") + ''
-    #     sed -i 's/return JSON.stringify(filteredWindows);/return "[]";/g' $out/share/gnome-shell/extensions/vicinae@dagimg-dot/core/dbus/services/windows-service.js
-    #   '';
-    # }))
-    gnomeExtensions.vicinae
-    gnomeExtensions.super-key
-    gnomeExtensions.appindicator
-    gnomeExtensions.user-themes
-    libayatana-appindicator
-  ];
+  home = {
+    packages = with pkgs; [
+      gcr_4
+      gnomeExtensions.simple-taskbar
+      # gnomeExtensions.luminus-desktop
+      # (gnomeExtensions.vicinae.overrideAttrs (oldAttrs: {
+      #   postInstall = (oldAttrs.postInstall or "") + ''
+      #     sed -i 's/return JSON.stringify(filteredWindows);/return "[]";/g' $out/share/gnome-shell/extensions/vicinae@dagimg-dot/core/dbus/services/windows-service.js
+      #   '';
+      # }))
+      gnomeExtensions.vicinae
+      gnomeExtensions.appindicator
+      gnomeExtensions.user-themes
+      libayatana-appindicator
+    ];
 
-  home.file."Templates/Untitled Document".text = "";
+    file = {
+      "Templates/Untitled Document".text = "";
+      ".local/share/gnome-shell/extensions/vicinae-superkey@local/extension.js".source =
+        ./vicinae-superkey/extension.js;
+      ".local/share/gnome-shell/extensions/vicinae-superkey@local/metadata.json".source =
+        ./vicinae-superkey/metadata.json;
+      ".local/share/icons/simple-taskbar/terraria.png".source = ../assets/simple-taskbar/terraria.png;
+    };
+  };
   xdg.userDirs = {
     enable = true;
     templates = "${config.home.homeDirectory}/Templates";
@@ -38,10 +46,10 @@ guardRole "gnome" {
     "org/gnome/shell" = {
       enabled-extensions =
         (with pkgs.gnomeExtensions; [
-          dash-to-panel.extensionUuid
+          simple-taskbar.extensionUuid
           # luminus-desktop.extensionUuid
           vicinae.extensionUuid
-          super-key.extensionUuid
+          "vicinae-superkey@local"
           appindicator.extensionUuid
           user-themes.extensionUuid
         ])
@@ -141,22 +149,67 @@ guardRole "gnome" {
       current-workspace-only = true;
     };
 
-    # Dash to Panel: bottom panel showing running apps
-    "org/gnome/shell/extensions/dash-to-panel" = {
-      panel-position = "BOTTOM";
-      show-running-apps = true;
-      taskbar-style = "WINDOWS";
-      panel-anchors = "{}";
-      panel-sizes = "{\"0\":32}";
-      show-window-previews = true;
+    # Simple Taskbar: bottom panel showing running apps
+    "org/gnome/shell/extensions/simple-taskbar" = {
+      active-panel-mode = "taskbar";
+      panel-position = "bottom";
+      panel-height = 32;
+      panel-height-follow-icon-size = true;
+      icon-size = 21;
+      icon-edge-padding = 3;
+      icon-spacing = 14;
+      app-alignment = "left";
+      combine-app-buttons-mode = "never";
+      hide-app-labels = true;
       isolate-workspaces = true;
-      hide-overview-on-startup = true;
-      group-apps = false;
-      group-apps-label-max-width = lib.hm.gvariant.mkInt32 0;
-    };
+      application-hover-action = "show-previews";
+      launch-to-desktop-enabled = true;
+      tray-overflow-enabled = true;
+      panel-item-order = [
+        "left-box"
+        "center-box"
+        "right-box"
+        "activities"
+        "start-button"
+        "focused-app"
+        "applications"
+        "folder-menu"
+        "tray-overflow"
+        "system-menu"
+        "clock"
+        "show-desktop"
+      ];
+      taskbar-full-width-side-padding = 0;
+      taskbar-dynamic-floating = false;
+      volume-mixer-enabled = false;
+      taskbar-highlight-size = 31;
+      taskbar-highlight-length = 47;
+      panel-dodge-windows-enabled = false;
 
-    "org/gnome/shell/extensions/super-key" = {
-      overlay-key-action = "vicinae toggle";
+      # Start button uses the canonical Terraria tree; Super stays on vicinae.
+      windows-start-menu-enabled = true;
+      start-button-custom-icon = "file://${config.home.homeDirectory}/.local/share/icons/simple-taskbar/terraria.png";
+      gnome-start-button-visible = false;
+      start-menu-super-key = false;
+      start-menu-super-tab = false;
+      super-number-keybindings-enabled = false;
+      grid-alt-tab-enabled = false;
+
+      show-notification-badges = true;
+      show-pinned-app-separator = true;
+      taskbar-show-trash = false;
+      show-desktop-button-visible = true;
+      clock-style = "gnome";
+
+      running-indicator-size = 3;
+      custom-indicator-colors-enabled = true;
+      focused-indicator-color = "rgb(255,0,173)";
+
+      transparency-enabled = true;
+      transparency-on-unmaximized = true;
+      transparency-level = 0;
+      transparency-dynamic-level = 11;
+      transparency-dynamic-behavior = "maximized-windows";
     };
 
     "org/gnome/shell/extensions/vicinae" = {

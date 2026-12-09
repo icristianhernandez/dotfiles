@@ -1,0 +1,7 @@
+{
+  "uuid": "vicinae-superkey@local",
+  "name": "Vicinae Super Key",
+  "description": "Bare Super toggles Vicinae; Super+key remains available.",
+  "shell-version": ["51"],
+  "version": 1
+}
